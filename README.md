@@ -1,5 +1,5 @@
 
-# CMPE 401 — YOLO11n Object Detection on VisDrone
+# CMPE 401 - YOLO11n Object Detection on VisDrone
 
 ## 1. Project Overview
 

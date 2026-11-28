@@ -357,11 +357,11 @@ cmpe401-yolo-project/
 
 ### File Descriptions
 
-- `compare_yolo_runs.py` — Compares the two experiments and generates graphs.
-- `figures/` — Contains the mAP and final performance comparison graphs.
-- `runs/cmpe401/baseline_640/` — Contains baseline experiment results.
-- `runs/cmpe401/experiment_800/` — Contains experimental model results.
-- `runs/cmpe401/visdrone_trial/` — Contains the initial one-epoch test.
+- `compare_yolo_runs.py` - Compares the two experiments and generates graphs.
+- `figures/` - Contains the mAP and final performance comparison graphs.
+- `runs/cmpe401/baseline_640/` - Contains baseline experiment results.
+- `runs/cmpe401/experiment_800/` - Contains experimental model results.
+- `runs/cmpe401/visdrone_trial/` - Contains the initial one-epoch test.
 
 Model weights and the full dataset are excluded from the GitHub repository due to file size. Training metrics, configuration files, and evaluation figures are included for reproducibility.
 

@@ -107,6 +107,18 @@ The baseline model showed an overall decrease in all three loss components durin
 | Validation Classification Loss | 1.4184 | 1.0803 |
 | Validation DFL Loss | 0.9540 | 0.8865 |
 
+### Training vs Validation Loss Comparison
+
+![Training and Validation Loss Comparison](figures/comparison_loss_curves.png)
+
+The figure compares training and validation losses for both input resolutions across 40 epochs.
+
+All three loss components generally decreased during training. The validation losses followed a similar downward trend, indicating that both models continued improving on the validation dataset.
+
+There was no clear evidence of significant overfitting in either model. However, the losses were still decreasing near the final epoch, suggesting that further training might improve performance.
+
+The training losses and validation losses should not be interpreted as directly equivalent because training uses data augmentation, while validation uses a different evaluation process.
+
 ### Convergence Analysis
 
 The training and validation losses generally decreased over the 40 epochs, indicating that the model was learning from the dataset.

@@ -73,6 +73,45 @@ def main():
     fig.savefig(output / "comparison_map_curves.png", dpi=180)
     plt.close(fig)
 
+
+    # Chart 3: Training vs validation loss comparison
+    loss_types = [
+        ("train/box_loss", "val/box_loss", "Box Loss"),
+        ("train/cls_loss", "val/cls_loss", "Classification Loss"),
+        ("train/dfl_loss", "val/dfl_loss", "DFL Loss"),
+    ]
+
+    fig, axes = plt.subplots(3, 1, figsize=(10, 12), sharex=True)
+
+    for ax, (train_col, val_col, title) in zip(axes, loss_types):
+        ax.plot(
+            baseline["epoch"], baseline[train_col],
+            label="640 Train", linestyle="-"
+        )
+        ax.plot(
+            baseline["epoch"], baseline[val_col],
+            label="640 Validation", linestyle="--"
+        )
+        ax.plot(
+            experiment["epoch"], experiment[train_col],
+            label="800 Train", linestyle="-"
+        )
+        ax.plot(
+            experiment["epoch"], experiment[val_col],
+            label="800 Validation", linestyle="--"
+        )
+
+        ax.set_title(title)
+        ax.set_ylabel("Loss")
+        ax.grid(alpha=0.2)
+        ax.legend()
+
+    axes[-1].set_xlabel("Epoch")
+    fig.suptitle("YOLO11n Training vs Validation Loss", fontsize=14)
+    fig.tight_layout()
+    fig.savefig(output / "comparison_loss_curves.png", dpi=180)
+    plt.close(fig)
+
     print("Final epoch metrics:")
     for (column, label), baseline_value, experiment_value in zip(metrics, b_values, e_values):
         improvement = (experiment_value / baseline_value - 1) * 100
